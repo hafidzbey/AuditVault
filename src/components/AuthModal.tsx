@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Lock, ShieldCheck, UserPlus, X } from 'lucide-react';
 import { docuzillaApi } from '../lib/api.ts';
+import { DEMO_EMAIL, DEMO_PASSWORD, isDemoCredentials } from '../demo/demoData.ts';
 import type { PublicUser } from '../types/docuzilla.ts';
 
 interface AuthModalProps {
@@ -9,6 +10,7 @@ interface AuthModalProps {
   users: PublicUser[];
   onClose: () => void;
   onAuthenticated: (user: PublicUser) => void;
+  onDemoLogin: () => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
@@ -17,6 +19,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   users,
   onClose,
   onAuthenticated,
+  onDemoLogin,
 }) => {
   const [mode, setMode] = useState<'login' | 'register' | 'claim'>(
     hasAdminAccount ? 'login' : 'claim',
@@ -57,8 +60,22 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const approvers = users.filter((u) => u.canApprove);
 
+  const handleDemoLogin = () => {
+    setMode('login');
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+    setError(null);
+    onDemoLogin();
+    onClose();
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Frontend-only visitor demo: invented credentials, no backend account.
+    if (mode === 'login' && isDemoCredentials(email, password)) {
+      handleDemoLogin();
+      return;
+    }
     setSubmitting(true);
     setError(null);
 
@@ -301,6 +318,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   ? 'Sign In'
                   : 'Create Account'}
           </button>
+
+          <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-3 text-xs text-amber-900">
+            <p className="font-medium">Demo account: demo@auditvault.local / demo1234</p>
+            <p className="mt-0.5 text-amber-800">
+              Frontend demo login with sample data — no backend account needed.
+            </p>
+            <button
+              type="button"
+              onClick={handleDemoLogin}
+              className="mt-2 w-full h-9 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[13px] font-medium cursor-pointer transition-colors"
+            >
+              Use demo account
+            </button>
+          </div>
         </form>
       </div>
     </div>
