@@ -4,6 +4,8 @@
 
 **Enterprise Data Room, 1-Level Audit Approval Workflow & RustFS RAG AI Intelligence**
 
+**Live Demo:** https://auditvault-beta.vercel.app (frontend demo with sample data; demo account on login page where shown)
+
 [![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
