@@ -316,7 +316,7 @@ async function startServer() {
   });
 
   // Dashboard summary
-  app.get('/api/dashboard/summary', async (_req, res) => {
+  app.get('/api/dashboard/summary', requireAuth, async (_req: AuthenticatedRequest, res) => {
     try {
       const summary = await DocuZillaRepository.getDashboardSummary();
       res.json(summary);
@@ -326,7 +326,7 @@ async function startServer() {
   });
 
   // Global live search
-  app.get('/api/search', async (req, res) => {
+  app.get('/api/search', requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
       const q = String(req.query.q || '').trim().toLowerCase();
       if (!q) {
@@ -354,7 +354,7 @@ async function startServer() {
   });
 
   // Users & Management Hierarchy
-  app.get('/api/users', async (_req, res) => {
+  app.get('/api/users', requireAuth, async (_req: AuthenticatedRequest, res) => {
     try {
       const list = await DocuZillaRepository.listUsers();
       res.json({ users: list });
@@ -419,7 +419,7 @@ async function startServer() {
   });
 
   // Projects
-  app.get('/api/projects', async (_req, res) => {
+  app.get('/api/projects', requireAuth, async (_req: AuthenticatedRequest, res) => {
     try {
       const list = await DocuZillaRepository.listProjects();
       res.json({ projects: list });
@@ -452,7 +452,7 @@ async function startServer() {
   });
 
   // Documents
-  app.get('/api/documents', async (req, res) => {
+  app.get('/api/documents', requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
       const projectId = req.query.projectId ? Number(req.query.projectId) : undefined;
       const status = req.query.status ? String(req.query.status) : undefined;
@@ -464,7 +464,7 @@ async function startServer() {
     }
   });
 
-  app.get('/api/documents/:id/events', async (req, res) => {
+  app.get('/api/documents/:id/events', requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
       const id = Number(req.params.id);
       if (!Number.isInteger(id)) {
@@ -723,7 +723,7 @@ async function startServer() {
   });
 
   // AI Assistant Messages & PDF Processing
-  app.get('/api/ai/messages', async (_req, res) => {
+  app.get('/api/ai/messages', requireAuth, async (_req: AuthenticatedRequest, res) => {
     try {
       const messages = await DocuZillaRepository.listAiMessages();
       res.json({ messages });
